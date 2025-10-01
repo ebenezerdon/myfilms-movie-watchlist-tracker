@@ -1,0 +1,70 @@
+/* Custom styles to complement Tailwind UI
+   Designed mobile-first with a clean, modern aesthetic.
+*/
+
+:root{
+  --surface:#f7f8fb;
+  --muted:#6b7280;
+  --accent: #4f46e5; /* indigo-600 */
+}
+
+html,body{
+  height:100%;
+}
+
+body{
+  background-color:var(--surface);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Search input custom look when combined with Tailwind */
+.search-input{
+  background-color:white;
+  border:1px solid #e6e8eb;
+  box-shadow: 0 1px 3px rgba(16,24,40,0.03);
+}
+
+/* Movie card focus and hover */
+.movie-card{
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms;
+}
+.movie-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+}
+.movie-card:focus-within{
+  outline: 3px solid rgba(79,70,229,0.12);
+}
+
+/* Rating star button styles */
+.star-btn{
+  color: #d1d5db;
+  transition: color 160ms ease, transform 160ms ease;
+}
+.star-btn.active{
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Modal visible state */
+#modal-root[aria-hidden="false"]{
+  display:flex;
+}
+
+/* Accessibility: larger tap targets on mobile */
+button, input[type="button"], input[type="submit"], .star-btn{
+  touch-action: manipulation;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce){
+  .movie-card, .star-btn, .search-input, button{
+    transition: none !important;
+  }
+}
+
+/* Small screens tweaks */
+@media (max-width: 640px){
+  .search-input{ width: 160px; }
+}
